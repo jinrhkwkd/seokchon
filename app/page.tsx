@@ -68,7 +68,7 @@ export default function Home() {
               <p className="text-xs tracking-[0.3em] text-white/70 uppercase">Since {business.foundedYearApprox}</p>
               <h1 className="mt-2 font-serif-kr font-bold [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">
                 <span className="block text-[min(1.5rem,5.6vw)] md:text-3xl">남한산성 {business.yearsInOperation}년 전통 백숙 전문점</span>
-                <span className={`${brush.className} mt-1 block text-[7.5rem] leading-none font-normal text-[#f6d58e] md:text-[10rem]`}>{business.name}</span>
+                <span className={`${brush.className} mt-1 block text-[7.5rem] leading-none font-normal text-white [-webkit-text-stroke:1px_#fff] [text-shadow:0_3px_4px_rgba(0,0,0,0.9),0_0_22px_rgba(0,0,0,0.7)] md:text-[10rem]`}>{business.name}</span>
               </h1>
             </div>
           </div>
