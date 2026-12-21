@@ -197,37 +197,130 @@ h1, h2, h3, h4 {
   }
 }
 
-/* 메인 첫 화면: 입구 → 실내 (GateScroll.tsx 가 --p 를 갱신) */
-.gate {
-  --p: 0;
-  height: 100svh;
+/* ── 메인 스토리 (components/Story.tsx) ───────────────────── */
+@media (pointer: coarse) {
+  html.story-snap { scroll-snap-type: y proximity; }
 }
-.gate[data-live] {
-  height: 240svh;
+
+.scene {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #14130f;
+  color: #fff;
 }
-.gate-stage {
+@media (min-width: 768px) { .scene { align-items: center; } }
+
+.story-stops, .story-dots { display: none; }
+
+.story[data-live] { margin-top: -4.8rem; }
+.story[data-live] .story-stage {
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
   background: #14130f;
-  color: #fff;
 }
-.gate-outside {
-  transform: scale(calc(1 + var(--p) * 1.6));
-  transform-origin: 54% 58%;
-  opacity: calc((0.7 - var(--p)) * 4);
+.story[data-live] .story-stops { display: block; margin-top: -100svh; pointer-events: none; }
+.story[data-live] .story-stops > i {
+  display: block;
+  height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
-.gate-inside {
-  transform: scale(calc(1.2 - var(--p) * 0.2));
-}
-.gate-first {
-  opacity: calc(1 - var(--p) * 3);
-}
-.gate-second {
-  opacity: calc((var(--p) - 0.6) * 4);
+.story[data-live] .scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
   visibility: hidden;
+  transition: opacity 0.9s ease, visibility 0s 0.9s;
 }
-.gate[data-live] .gate-second {
+.story[data-live] .scene.on {
+  opacity: 1;
   visibility: visible;
+  z-index: 2;
+  transition: opacity 0.9s ease;
 }
+.story[data-live] .scene.past { z-index: 1; }
+
+/* 배경: 새 장면은 크게 들어와 제자리로 */
+.story[data-live] .scene-media { transform: scale(1.18); transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.story[data-live] .scene.on .scene-media { transform: none; }
+.story[data-live] .scene.on .drift { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); }
+}
+
+/* 글자: 이전 것은 빨리 사라지고, 새 것은 차례로 떠오름 */
+.story[data-live] .rise > * {
+  opacity: 0;
+  transform: translateY(2.2rem);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.story[data-live] .scene.on .rise > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.45s + var(--i, 0) * 0.14s);
+}
+.rise > :nth-child(2) { --i: 1; }
+.rise > :nth-child(3) { --i: 2; }
+.rise > :nth-child(4) { --i: 3; }
+.rise > :nth-child(5) { --i: 4; }
+
+/* 가격표: 한 줄씩 */
+.story[data-live] .rows > * { opacity: 0; transform: translateX(2rem); }
+.story[data-live] .scene.on .rows > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s, transform 0.5s;
+  transition-delay: calc(0.7s + var(--i, 0) * 0.12s);
+}
+.rows > :nth-child(2) { --i: 1; }
+.rows > :nth-child(3) { --i: 2; }
+.rows > :nth-child(4) { --i: 3; }
+.rows > :nth-child(5) { --i: 4; }
+.rows > :nth-child(6) { --i: 5; }
+
+/* 대문: 두 짝이 양옆으로 열린다 */
+.door { position: absolute; inset: 0; transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1); }
+.door-l { clip-path: inset(0 46% 0 0); }
+.door-r { clip-path: inset(0 0 0 54%); }
+.story[data-live] .gate-scene { z-index: 3; opacity: 1; visibility: visible; transition: visibility 0s 1.6s; }
+.story[data-live] .gate-scene.on { transition: none; }
+.story[data-live] .gate-scene.past { z-index: 3; background: transparent; visibility: hidden; pointer-events: none; }
+.story[data-live] .gate-scene.past + .scene.on { transition: none; }
+.gate-scene.past { transition: visibility 0s 1.6s, background-color 0.1s; }
+.gate-scene.past .door-l { transform: translateX(-56%) scale(1.25); }
+.gate-scene.past .door-r { transform: translateX(56%) scale(1.25); }
+.story[data-live] .gate-scene .gate-shade { transition: opacity 0.4s; }
+.story[data-live] .gate-scene.past .gate-shade { opacity: 0; }
+
+.story[data-live] .story-dots {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  z-index: 4;
+  display: none;
+  transform: translateY(-50%);
+  flex-direction: column;
+  gap: 0.6rem;
+}
+@media (min-width: 768px) { .story[data-live] .story-dots { display: flex; } }
+.story-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: height 0.3s, background-color 0.3s;
+}
+.story-dots button[aria-current="true"] { height: 26px; background: #fff; }
+
+@keyframes cue { 50% { transform: translateY(8px); } }
+.cue { animation: cue 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cue { animation: none; } }
