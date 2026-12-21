@@ -32,7 +32,7 @@ export const business = {
     restroomSeparated: true,
     wirelessPayment: true,
     paymentMethods: "카드",
-    seatingStyle: "전 좌석 좌식",
+    seatingStyle: "전 좌석 테이블·의자",
     waitTime: "별도 대기 없이 바로 이용 가능",
     outdoorSeating: {
       available: true,

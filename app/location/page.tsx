@@ -69,7 +69,7 @@ export default function LocationPage() {
             <dd>
               실내 약 {business.capacity.indoorSeats}석, 야외 테라스 약{" "}
               {business.capacity.outdoorSeats}석으로 한 번에 최대{" "}
-              {business.capacity.maxGroupAtOnce}명까지 이용할 수 있습니다. 전 좌석 좌식입니다.
+              {business.capacity.maxGroupAtOnce}명까지 이용할 수 있습니다. 전 좌석 테이블·의자석입니다.
             </dd>
           </div>
           <div>

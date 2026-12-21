@@ -66,7 +66,6 @@ export default function Home() {
               <GhostLink href="/menu">메뉴·가격 보기</GhostLink>
             </div>
           </div>
-          <AiLabel />
         </div>
       </GateScroll>
 
@@ -139,7 +138,7 @@ export default function Home() {
         title={<>&ldquo;부모님 모시고<br />가도 괜찮을까요?&rdquo;</>}
       >
         <p>야외 좌석은 휠체어로 이용하실 수 있습니다. 실내는 계단이 있어 도움이 필요합니다.</p>
-        <p>화장실은 남녀가 구분되어 있습니다.</p>
+        <p>전 좌석이 테이블과 의자라 바닥에 앉지 않아도 됩니다. 화장실은 남녀가 구분되어 있습니다.</p>
         <GhostLink href="/faq">자주 묻는 질문 보기</GhostLink>
       </Scene>
 
