@@ -291,3 +291,17 @@ export const reviews: {
     url: "https://blog.naver.com/yougquee/224382338801",
   },
 ];
+
+/**
+ * 네이버 플레이스 방문 후기에서 글자를 바꾸지 않고 발췌한 문장 (2026-12-21 사장님이 전달).
+ * 닉네임은 싣지 않고 방문 월만 표시한다. 새 후기를 지어내거나 고쳐 쓰지 말 것.
+ */
+export const visitorQuotes = {
+  gate: { text: "단골은 진짜 다 이유가 있는 것 같네요", visited: "2026년 11월" },
+  cooking: { text: "다음에 갈땐 미리 주문 넣으면 바로 먹을 수 있어서 좋을것 같더라구요", visited: "2026년 7월" },
+  abalone: { text: "구수하고 진한 국물에 부드러운 닭고기, 누룽지까지 완벽", visited: "2026년 7월" },
+  group: { text: "운동 끝나고 와서 다같이 좋은 시간 맛있게 먹고 감니당", visited: "2026년 10월" },
+  parents: { text: "부모님과 시간가는줄 모르게 밀린얘기 나누다보니", visited: "2026년 7월" },
+  parking: { text: "주차장도 널찍하고 식사마치고 수어장대까지 산책하며", visited: "2026년 7월" },
+  first: { text: "사장님이 너무 친절하고 음식도 담백하구 맛있어요", visited: "2026년 11월" },
+};

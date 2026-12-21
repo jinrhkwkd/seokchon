@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Nanum_Brush_Script } from "next/font/google";
 import Link from "next/link";
 import { Story } from "@/components/Story";
-import { business, menus, faqs, trustSignals } from "@/lib/content";
+import { business, menus, faqs, trustSignals, visitorQuotes } from "@/lib/content";
 import { getAllPosts, formatPostDate } from "@/lib/posts";
 import { PhoneCTA } from "@/components/PhoneCTA";
 import { MapEmbed } from "@/components/MapEmbed";
@@ -62,7 +62,7 @@ export default function Home() {
           <div aria-hidden className="door door-r">
             <Image src="/images/home/exterior.webp" alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
-          <div className="gate-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.5)_28%,rgba(0,0,0,0.05)_52%,rgba(0,0,0,0.1)_72%,rgba(0,0,0,0.8)_100%)]" />
+          <div className="gate-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.5)_28%,rgba(0,0,0,0.05)_52%,rgba(0,0,0,0.55)_72%,rgba(0,0,0,0.92)_100%)]" />
           <div className="gate-shade gate-head absolute inset-x-0 top-0 px-5 pt-24 text-center">
             <div className="rise">
               <p className="text-xs tracking-[0.3em] text-white/70 uppercase">Since {business.foundedYearApprox}</p>
@@ -74,7 +74,8 @@ export default function Home() {
           </div>
           <div className="gate-shade gate-title absolute inset-x-0 bottom-0 px-5 pb-24 text-center md:pb-10">
             <div className="rise">
-              <p className="text-base text-white/90 md:text-lg">안심식당 인증 · KBS 방송 2회 · 실내·야외 각 100석</p>
+              <p className="text-sm text-white/90 md:text-lg">안심식당 인증 · KBS 방송 2회 · 실내·야외 각 100석</p>
+              <p className="mt-2 text-sm text-white/85">&ldquo;{visitorQuotes.gate.text}&rdquo; <span className="block text-xs text-white/55 md:inline">방문 후기 · {visitorQuotes.gate.visited}</span></p>
               <p className="cue mt-4 text-sm text-white/70">아래로 내리시면 문이 열립니다 ↓</p>
             </div>
           </div>
@@ -94,6 +95,7 @@ export default function Home() {
         <Scene media={<LoopVideo src="/videos/baeksuk-hero.mp4" label="석촌의 백숙이 끓고 있는 영상" />} title={<>주문하시면<br />그때부터 끓입니다</>}>
           <p className="font-serif-kr text-6xl font-bold text-white"><span data-count="30">30</span>~<span data-count="40">40</span>분</p>
           <p>출발하실 때 전화 주시면 도착 시간에 맞춰 준비합니다.</p>
+          <Quote {...visitorQuotes.cooking} />
           <div><PhoneCTA label="도착 시간 알려 주기" /></div>
         </Scene>
 
@@ -101,6 +103,7 @@ export default function Home() {
         <Scene ai media={<LoopVideo className="object-[72%_center] md:object-center" src="/videos/lift.mp4" poster="/images/home/dish.webp" label="전복누룽지백숙의 닭고기를 젓가락으로 들어 올리는 장면" />} title={<>전복에 누룽지까지,<br />한 냄비에</>}>
           <p>백숙을 드신 뒤 누룽지 죽으로 마무리합니다. 한 마리면 보통 2~4인이 함께 드십니다.</p>
           <p className="font-serif-kr text-5xl font-bold text-white"><span data-count="75000">75,000</span>원</p>
+          <Quote {...visitorQuotes.abalone} />
           <div><PhoneCTA label="전화로 주문 예약" /></div>
         </Scene>
 
@@ -128,44 +131,14 @@ export default function Home() {
               </ul>
               <p className="mt-2 text-xs text-[#5b5348]">★ 대표 백숙 · 한 마리 기준 · 전복한방삼계탕 1인 20,000원 · 가격은 변동될 수 있습니다.</p>
               <div className="mt-3 flex flex-wrap gap-x-6 text-sm text-[#97392b]">
-                <Link href="/menu">전체 메뉴 보기 →</Link>
-                <Link href="/blog/namhansanseong-baeksuk-gagyeok">인원별 예산표 →</Link>
+                <Link href="/menu">다른 메뉴도 있나요? →</Link>
+                <Link href="/blog/namhansanseong-baeksuk-gagyeok">몇 명이면 얼마예요? →</Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 6. 단체 */}
-        <Scene ai media={<Photo src="/images/home/group.webp" alt="석촌 실내에서 식사하는 등산객 단체" drift />} title={<>&ldquo;단체인데<br />다 앉을 수 있나요?&rdquo;</>}>
-          <p className="font-serif-kr text-6xl font-bold text-white"><span data-count={business.capacity.maxGroupAtOnce}>{business.capacity.maxGroupAtOnce}</span>명</p>
-          <p>실내 {business.capacity.indoorSeats}석과 야외 {business.capacity.outdoorSeats}석을 갖췄습니다. {business.capacity.groupReservationLeadTime}에 전화 주세요.</p>
-          <div className="flex flex-wrap gap-3">
-            <PhoneCTA label="단체 예약 문의" />
-            <GhostLink href="/group">단체 안내 자세히</GhostLink>
-          </div>
-        </Scene>
-
-        {/* 7. 어르신 동행 */}
-        <Scene ai media={<Photo src="/images/home/window.webp" alt="석촌 창가 단체석" drift />} title={<>&ldquo;부모님 모시고<br />가도 괜찮을까요?&rdquo;</>}>
-          <p>전 좌석이 테이블과 의자라 바닥에 앉지 않아도 됩니다.</p>
-          <p>야외 좌석은 휠체어로 이용하실 수 있습니다. 실내는 계단이 있어 도움이 필요합니다.</p>
-          <div className="flex flex-wrap gap-3">
-            <PhoneCTA label="자리 문의하기" />
-            <GhostLink href="/faq">자주 묻는 질문</GhostLink>
-          </div>
-        </Scene>
-
-        {/* 8. 주차 */}
-        <Scene ai top media={<Photo src="/images/home/parking.webp" alt="석촌 자체 주차장" className="object-[24%_center] md:object-center" drift />} title={<>&ldquo;주차는<br />할 수 있나요?&rdquo;</>}>
-          <p className="font-serif-kr text-6xl font-bold text-white"><span data-count={business.parking.capacity}>{business.parking.capacity}</span>대</p>
-          <p>자체 주차장입니다. 산성 로타리에서 북문 방향입니다. {business.parking.largeBusNote}</p>
-          <div className="flex flex-wrap gap-3">
-            <GhostLink href={business.naverMapUrl}>네이버 지도로 길찾기</GhostLink>
-            <GhostLink href="/location">오시는 길</GhostLink>
-          </div>
-        </Scene>
-
-        {/* 9. 방송·인증·후기 */}
+        {/* 6. 방송·인증 */}
         <section className="scene !items-center">
           <div className="rise proof mx-auto w-full max-w-5xl px-5 pt-16 pb-16 md:pb-0">
             <h2 className="text-2xl leading-snug font-bold md:text-4xl">말로만 하지 않고 기록으로 보여 드립니다</h2>
@@ -196,14 +169,109 @@ export default function Home() {
               </div>
             </dl>
             <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-10">
-              <GhostLink href={business.naverPlaceUrl}>네이버 방문 후기 보기</GhostLink>
-              <GhostLink href="/media">방송·인증 이력</GhostLink>
+              <GhostLink href={business.naverPlaceUrl}>다녀간 분들은 뭐라고 해요?</GhostLink>
+              <GhostLink href="/media">방송에 뭐가 나왔어요?</GhostLink>
             </div>
+          </div>
+        </section>
+        {/* 7. 단체 */}
+        <Scene ai media={<Photo src="/images/home/group.webp" alt="석촌 실내에서 식사하는 등산객 단체" drift />} title={<>&ldquo;단체인데<br />다 앉을 수 있나요?&rdquo;</>}>
+          <p className="font-serif-kr text-6xl font-bold text-white"><span data-count={business.capacity.maxGroupAtOnce}>{business.capacity.maxGroupAtOnce}</span>명</p>
+          <p>실내 {business.capacity.indoorSeats}석과 야외 {business.capacity.outdoorSeats}석을 갖췄습니다. {business.capacity.groupReservationLeadTime}에 전화 주세요.</p>
+          <Quote {...visitorQuotes.group} />
+          <div className="flex flex-wrap gap-3">
+            <PhoneCTA label="단체 예약 문의" />
+            <GhostLink href="/group">단체는 어떻게 예약해요?</GhostLink>
+          </div>
+        </Scene>
+
+        {/* 8. 어르신 동행 */}
+        <Scene ai dim media={<Photo src="/images/home/window.webp" alt="석촌 창가 단체석" drift />} title={<>&ldquo;부모님 모시고<br />가도 괜찮을까요?&rdquo;</>}>
+          <p>전 좌석이 테이블과 의자라 바닥에 앉지 않아도 됩니다.</p>
+          <p>야외 좌석은 휠체어로 이용하실 수 있습니다. 실내는 계단이 있어 도움이 필요합니다.</p>
+          <Quote {...visitorQuotes.parents} />
+          <div className="flex flex-wrap gap-3">
+            <PhoneCTA label="자리 문의하기" />
+            <GhostLink href="/faq">계단이 있나요?</GhostLink>
+          </div>
+        </Scene>
+
+        {/* 9. 주차 */}
+        <Scene ai top dim media={<Photo src="/images/home/parking.webp" alt="석촌 자체 주차장" className="object-[24%_center] md:object-center" drift />} title={<>&ldquo;주차는<br />할 수 있나요?&rdquo;</>}>
+          <p className="font-serif-kr text-6xl font-bold text-white"><span data-count={business.parking.capacity}>{business.parking.capacity}</span>대</p>
+          <p>자체 주차장입니다. 산성 로타리에서 북문 방향입니다. {business.parking.largeBusNote}</p>
+          <Quote {...visitorQuotes.parking} />
+          <div className="flex flex-wrap gap-3">
+            <GhostLink href={business.naverMapUrl}>네이버 지도로 길찾기</GhostLink>
+            <GhostLink href="/location">어느 쪽에서 들어가요?</GhostLink>
+          </div>
+        </Scene>
+
+        {/* 10. 처음 오는 손님 */}
+        <Scene ai dim media={<Photo src="/images/home/terrace.webp" alt="석촌 야외 테라스 좌석" drift />} title={<>처음 오세요?<br />전화 한 통이면 됩니다</>}>
+          <ol className="rows divide-y divide-white/20 border-y border-white/20">
+            {["몇 시에 도착하는지", "몇 분이 오시는지", "어떤 메뉴를 드실지"].map((step, i) => (
+              <li key={step} className="py-2"><span className="mr-3 font-serif-kr font-bold text-white">{i + 1}</span>{step}</li>
+            ))}
+          </ol>
+          <Quote {...visitorQuotes.first} />
+          <div className="flex flex-wrap gap-3">
+            <PhoneCTA label={business.phone + " 전화하기"} />
+            <GhostLink href="/blog/namhansanseong-yeyak">예약 꼭 해야 해요?</GhostLink>
+          </div>
+        </Scene>
+
+        {/* 11. 자리 고르기 */}
+        <section className="scene !items-center">
+          <div className="rise mx-auto w-full max-w-3xl px-5 pt-16 pb-20 md:pt-0 md:pb-0">
+            <h2 className="text-3xl leading-snug font-bold md:text-5xl">어떤 자리세요?</h2>
+            <ul className="mt-6 grid gap-3 md:grid-cols-2">
+              {[
+                { t: "가족 식사", d: "몇 명이면 얼마인지", h: "/blog/namhansanseong-baeksuk-gagyeok" },
+                { t: "부모님 모시고", d: "자리와 계단, 미리 볼 것", h: "/blog/bumonim-mosigo-namhansanseong" },
+                { t: "단체·회식", d: "최대 " + business.capacity.maxGroupAtOnce + "명, 예약 방법", h: "/group" },
+                { t: "등산 다녀와서", d: "산에서 내려와 먹는 백숙", h: "/blog/namhansanseong-deungsan-baeksuk" },
+              ].map((item) => (
+                <li key={item.t}>
+                  <Link href={item.h} className="flex items-center justify-between gap-4 rounded-lg border border-white/25 px-5 py-4 transition-colors hover:bg-white/10 md:py-6">
+                    <span>
+                      <span className="block font-serif-kr text-xl font-bold">{item.t}</span>
+                      <span className="mt-1 block text-sm text-white/65">{item.d}</span>
+                    </span>
+                    <span aria-hidden>→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6"><PhoneCTA label="전화로 물어보기" /></div>
           </div>
         </section>
       </Story>
 
       <div className="dark bg-[#14130f] text-foreground [scroll-snap-align:start]">
+      {/* 한눈에 보기 */}
+      <section className="mx-auto max-w-3xl px-4 pt-20">
+        <SectionHeading eyebrow="Info" title="석촌 이용 한눈에 보기" />
+        <table data-reveal className="mt-8 w-full border-y border-border text-left text-sm md:text-base">
+          <tbody className="divide-y divide-border">
+            {[
+              ["값", "백숙 한 마리 65,000~75,000원 · 전복한방삼계탕 1인 20,000원"],
+              ["위치", business.address.full + " (산성 로타리에서 북문 방향)"],
+              ["영업", "매일 " + business.openingTime + " ~ " + business.closingTime],
+              ["예약", "전화 " + business.phone + " · 단체는 " + business.capacity.groupReservationLeadTime],
+              ["조리 시간", "백숙 " + business.avgCookingTimeMinutes],
+              ["좌석", "실내 " + business.capacity.indoorSeats + "석 · 야외 " + business.capacity.outdoorSeats + "석, " + business.facilities.seatingStyle],
+              ["주차", "자체 주차장 " + business.parking.capacity + "대 · 대형버스는 어렵습니다"],
+            ].map(([k, v]) => (
+              <tr key={k}>
+                <th scope="row" className="w-24 py-3 pr-3 align-top font-medium whitespace-nowrap text-foreground">{k}</th>
+                <td className="py-3 text-foreground-muted">{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
       {/* 블로그 */}
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="flex items-end justify-between gap-4">
@@ -341,6 +409,15 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
   );
 }
 
+function Quote({ text, visited }: { text: string; visited: string }) {
+  return (
+    <figure className="border-l-2 border-white/50 pl-3">
+      <blockquote className="font-serif-kr text-[0.95rem] leading-relaxed text-white">&ldquo;{text}&rdquo;</blockquote>
+      <figcaption className="mt-1 text-xs text-white/55">네이버 방문 후기 · {visited} 방문</figcaption>
+    </figure>
+  );
+}
+
 function AiLabel() {
   return (
     <span className="absolute top-24 right-3 rounded bg-black/55 px-1.5 py-0.5 text-[10px] text-white/90">
@@ -375,11 +452,12 @@ function GhostLink({ href, children }: { href: string; children: React.ReactNode
 }
 
 /** 화면 하나에 메시지 하나: 꽉 찬 배경 + 큰 글씨. */
-function Scene({ media, title, ai, top, phoneSkip, children }: { media: React.ReactNode; title: React.ReactNode; ai?: boolean; top?: boolean; phoneSkip?: boolean; children: React.ReactNode }) {
+function Scene({ media, title, ai, top, dim, phoneSkip, children }: { media: React.ReactNode; title: React.ReactNode; ai?: boolean; top?: boolean; dim?: boolean; phoneSkip?: boolean; children: React.ReactNode }) {
   return (
     <section className={`scene${top ? " !items-start md:!items-center" : ""}${phoneSkip ? " phone-skip" : ""}`}>
       <div className="scene-media absolute inset-0">{media}</div>
       <div className={`absolute inset-0 ${top ? "bg-gradient-to-b" : "bg-gradient-to-t"} from-black/90 via-black/60 to-black/10 md:bg-gradient-to-r md:via-black/45 md:from-black/85 md:via-black/45 md:to-transparent`} />
+      {dim && <div className="absolute inset-0 bg-black/45 md:bg-black/20" />}
       <div className={`relative z-10 mx-auto w-full max-w-5xl px-5 ${top ? "pt-24 md:pt-0" : "pb-24 md:pb-0"}`}>
         <div className="rise max-w-md space-y-5 text-white/85">
           <h2 className="text-3xl leading-snug font-bold text-white md:text-5xl">{title}</h2>
