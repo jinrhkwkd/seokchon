@@ -83,7 +83,7 @@ export default function Home() {
 
         {/* 5. 메뉴와 가격 */}
         <section className="scene !items-stretch !bg-[#f4f1ea] !text-[#211f1b]">
-          <div className="grid w-full grid-rows-[32%_1fr] md:grid-cols-2 md:grid-rows-1">
+          <div className="menu-grid grid w-full grid-rows-[32%_1fr] md:grid-cols-2 md:grid-rows-1">
             <div className="relative overflow-hidden">
               <div className="scene-media absolute inset-0">
                 <LoopVideo src="/videos/boil.mp4" poster="/images/home/neungi.webp" label="능이버섯백숙이 끓는 장면" />
@@ -144,7 +144,7 @@ export default function Home() {
 
         {/* 9. 방송·인증·후기 */}
         <section className="scene !items-center">
-          <div className="rise mx-auto w-full max-w-5xl px-5 pt-16 pb-16 md:pb-0">
+          <div className="rise proof mx-auto w-full max-w-5xl px-5 pt-16 pb-16 md:pb-0">
             <h2 className="text-2xl leading-snug font-bold md:text-4xl">말로만 하지 않고 기록으로 보여 드립니다</h2>
             <div className="mt-6 grid grid-cols-2 gap-3 md:gap-8">
               {trustSignals.broadcasts.map((item) => (
@@ -356,7 +356,7 @@ function Scene({ media, title, ai, top, children }: { media: React.ReactNode; ti
   return (
     <section className={top ? "scene !items-start md:!items-center" : "scene"}>
       <div className="scene-media absolute inset-0">{media}</div>
-      <div className={`absolute inset-0 ${top ? "bg-gradient-to-b" : "bg-gradient-to-t"} from-black/90 via-black/45 to-black/10 md:bg-gradient-to-r md:from-black/85 md:via-black/45 md:to-transparent`} />
+      <div className={`absolute inset-0 ${top ? "bg-gradient-to-b" : "bg-gradient-to-t"} from-black/90 via-black/60 to-black/10 md:bg-gradient-to-r md:via-black/45 md:from-black/85 md:via-black/45 md:to-transparent`} />
       <div className={`relative z-10 mx-auto w-full max-w-5xl px-5 ${top ? "pt-24 md:pt-0" : "pb-24 md:pb-0"}`}>
         <div className="rise max-w-md space-y-5 text-white/85">
           <h2 className="text-3xl leading-snug font-bold text-white md:text-5xl">{title}</h2>

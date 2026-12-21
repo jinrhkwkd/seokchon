@@ -36,6 +36,35 @@ export function Story({ children }: { children: React.ReactNode }) {
       });
     };
 
+    // 휴대폰: 겹쳐 바꾸지 않고 장면이 위아래로 그대로 올라간다
+    if (window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const scene = entry.target as HTMLElement;
+            const visible = entry.intersectionRatio >= 0.35;
+            scene.querySelectorAll("video").forEach((video) => {
+              if (entry.isIntersecting) void video.play().catch(() => {});
+              else video.pause();
+            });
+            if (visible && !scene.classList.contains("seen")) {
+              scene.classList.add("seen");
+            }
+          }
+        },
+        { threshold: [0, 0.35] },
+      );
+      root.dataset.flow = "";
+      document.documentElement.classList.add("story-snap");
+      scenes.forEach((scene) => observer.observe(scene));
+      return () => {
+        observer.disconnect();
+        timers.forEach(cancelAnimationFrame);
+        document.documentElement.classList.remove("story-snap");
+        delete root.dataset.flow;
+      };
+    }
+
     const show = (index: number) => {
       if (index === current) return;
       current = index;
