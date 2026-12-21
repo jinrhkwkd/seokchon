@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Nanum_Brush_Script } from "next/font/google";
 import Link from "next/link";
 import { Story } from "@/components/Story";
 import { business, menus, faqs, trustSignals } from "@/lib/content";
@@ -11,6 +12,8 @@ import {
   buildRestaurantSchema,
   buildFaqPageSchema,
 } from "@/lib/schema";
+
+const brush = Nanum_Brush_Script({ weight: "400", preload: false });
 
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 
@@ -59,16 +62,20 @@ export default function Home() {
           <div aria-hidden className="door door-r">
             <Image src="/images/home/exterior.webp" alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
-          <div className="gate-shade absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
-          <div className="gate-shade gate-title absolute inset-x-0 bottom-0 px-5 pb-24 text-center md:pb-14">
+          <div className="gate-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.5)_28%,rgba(0,0,0,0.05)_52%,rgba(0,0,0,0.1)_72%,rgba(0,0,0,0.8)_100%)]" />
+          <div className="gate-shade gate-head absolute inset-x-0 top-0 px-5 pt-24 text-center">
             <div className="rise">
               <p className="text-xs tracking-[0.3em] text-white/70 uppercase">Since {business.foundedYearApprox}</p>
-              <h1 className="mt-4 font-serif-kr text-4xl leading-[1.3] font-bold text-balance md:text-6xl">
-                남한산성 {business.yearsInOperation}년 전통<br />
-                백숙 전문점 {business.name}
+              <h1 className="mt-2 font-serif-kr font-bold [text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">
+                <span className="block text-[min(1.5rem,5.6vw)] md:text-3xl">남한산성 {business.yearsInOperation}년 전통 백숙 전문점</span>
+                <span className={`${brush.className} mt-1 block text-[7.5rem] leading-none font-normal text-[#f6d58e] md:text-[10rem]`}>{business.name}</span>
               </h1>
-              <p className="mt-5 text-base text-white/85 md:text-lg">안심식당 인증 · KBS 방송 2회 · 실내·야외 각 100석</p>
-              <p className="cue mt-8 text-sm text-white/70">아래로 내리시면 문이 열립니다 ↓</p>
+            </div>
+          </div>
+          <div className="gate-shade gate-title absolute inset-x-0 bottom-0 px-5 pb-24 text-center md:pb-10">
+            <div className="rise">
+              <p className="text-base text-white/90 md:text-lg">안심식당 인증 · KBS 방송 2회 · 실내·야외 각 100석</p>
+              <p className="cue mt-4 text-sm text-white/70">아래로 내리시면 문이 열립니다 ↓</p>
             </div>
           </div>
           </div>
