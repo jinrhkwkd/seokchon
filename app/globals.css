@@ -196,3 +196,38 @@ h1, h2, h3, h4 {
     transition-delay: 0.28s;
   }
 }
+
+/* 메인 첫 화면: 입구 → 실내 (GateScroll.tsx 가 --p 를 갱신) */
+.gate {
+  --p: 0;
+  height: 100svh;
+}
+.gate[data-live] {
+  height: 240svh;
+}
+.gate-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #14130f;
+  color: #fff;
+}
+.gate-outside {
+  transform: scale(calc(1 + var(--p) * 1.6));
+  transform-origin: 54% 58%;
+  opacity: calc((0.7 - var(--p)) * 4);
+}
+.gate-inside {
+  transform: scale(calc(1.2 - var(--p) * 0.2));
+}
+.gate-first {
+  opacity: calc(1 - var(--p) * 3);
+}
+.gate-second {
+  opacity: calc((var(--p) - 0.6) * 4);
+  visibility: hidden;
+}
+.gate[data-live] .gate-second {
+  visibility: visible;
+}
