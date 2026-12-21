@@ -198,23 +198,25 @@ h1, h2, h3, h4 {
 }
 
 /* ── 메인 스토리 (components/Story.tsx) ───────────────────── */
+/* 휴대폰: 항상 한 화면에 딱 맞춰 멈춘다 (블로그 아래 긴 영역은 자유 스크롤) */
 @media (max-width: 767px), (pointer: coarse) {
-  html.story-snap { scroll-snap-type: y proximity; }
+  html.story-snap { scroll-snap-type: y mandatory; }
+  html.story-snap footer { scroll-snap-align: end; }
 }
 
 /* 휴대폰: 한 화면에 사진 하나, 글 하나 */
 .story[data-flow] .scene { height: 100svh; min-height: 36rem; scroll-snap-align: start; scroll-snap-stop: always; }
 /* 첫 화면: 화면을 붙잡아 둔 채 문이 열리고 실내가 나타난다 */
-.story[data-flow] .gate-scene { display: block; height: 140svh; min-height: 0; overflow: visible; scroll-snap-align: none; }
-.story[data-flow] .gate-stage { position: sticky; top: 0; height: 100svh; }
+.story[data-flow] .gate-scene { display: block; height: calc(100svh - 4.8rem); min-height: 0; scroll-margin-top: 4.8rem; }
 .story[data-flow] .gate-inside { display: block; position: absolute; inset: 0; }
 .story[data-flow] .gate-head { padding-top: 1.5rem; }
-.story[data-flow] .gate-title { bottom: 4.8rem; transition: opacity 0.4s, bottom 0.4s; }
-.story[data-flow] .gate-shade { transition: opacity 0.4s; }
+.story[data-flow] .gate-shade { transition: opacity 0.5s; }
+.story[data-flow] .gate-inside > img { transform: scale(1.14); transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s; }
+.story[data-flow] .gate-scene.open .gate-inside > img { transform: none; }
 .story[data-flow] .gate-scene.open .gate-shade { opacity: 0; pointer-events: none; }
 .story[data-flow] .gate-scene:not(.open) .gate-inside { pointer-events: none; }
 .story[data-flow] .gate-scene:not(.open) .gate-inside .rise > * { opacity: 0; }
-.story[data-flow] .gate-scene.open .gate-inside .rise > * { transition-delay: 0.7s; }
+.story[data-flow] .gate-scene.open .gate-inside .rise > * { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: 1.6s; }
 .story[data-flow] .phone-skip { display: none; }
 @media (max-width: 767px) and (max-height: 700px) {
   .menu-grid { grid-template-rows: 24% 1fr; }
@@ -313,14 +315,17 @@ h1, h2, h3, h4 {
 .rows > :nth-child(6) { --i: 5; }
 
 /* 대문: 두 짝이 양옆으로 열린다 */
-.door { position: absolute; inset: 0; transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1); }
+.door { position: absolute; inset: 0; transition: transform 1.8s cubic-bezier(0.76, 0, 0.24, 1) 0.2s; }
 .door-l { clip-path: inset(0 46% 0 0); }
 .door-r { clip-path: inset(0 0 0 54%); }
-.story[data-live] .gate-scene { z-index: 3; opacity: 1; visibility: visible; transition: visibility 0s 1.6s; }
+.story[data-live] .gate-scene { z-index: 3; opacity: 1; visibility: visible; transition: visibility 0s 2.1s; }
 .story[data-live] .gate-scene.on { transition: none; }
 .story[data-live] .gate-scene.past { z-index: 3; background: transparent; visibility: hidden; pointer-events: none; }
 .story[data-live] .gate-scene.past + .scene.on { transition: none; }
-.gate-scene.past { transition: visibility 0s 1.6s, background-color 0.1s; }
+.gate-scene.past { transition: visibility 0s 2.1s, background-color 0.1s; }
+/* 대문 바로 뒤 장면: 문이 거의 열린 뒤에 글이 올라온다 */
+.story[data-live] .gate-scene + .scene .scene-media { transition-duration: 2.4s; }
+.story[data-live] .gate-scene + .scene.on .rise > * { transition-delay: calc(1.5s + var(--i, 0) * 0.14s); }
 .gate-scene.open .door-l, .gate-scene.past .door-l { transform: translateX(-56%) scale(1.25); }
 .gate-scene.open .door-r, .gate-scene.past .door-r { transform: translateX(56%) scale(1.25); }
 .story[data-live] .gate-scene .gate-shade { transition: opacity 0.4s; }

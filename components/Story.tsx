@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
+/** 문이 열리고 실내 글이 나타날 때까지의 시간 (globals.css와 맞춤) */
+const DOOR_MS = 2400;
+
 /**
  * 고정된 화면 위에서 장면이 바뀌는 메인 스토리.
  * 자식 중 `.scene` 개수만큼 스크롤 정지점을 만들고, 현재 장면에 `.on`,
@@ -54,17 +57,52 @@ export function Story({ children }: { children: React.ReactNode }) {
         },
         { threshold: [0, 0.35] },
       );
-      const gate = root.querySelector<HTMLElement>(".gate-scene");
-      const openDoor = () => gate?.classList.toggle("open", window.scrollY > 40);
-      window.addEventListener("scroll", openDoor, { passive: true });
+      // 첫 화면에서 밀면 화면은 붙잡아 둔 채 문부터 열고, 다 열린 뒤에 스크롤을 푼다
+      const gate = root.querySelector<HTMLElement>(".gate-scene")!;
+      let busyUntil = 0;
+      let startY = 0;
+      let swallow = false;
+      const openDoor = () => {
+        if (gate.classList.contains("open")) return;
+        gate.classList.add("open");
+        busyUntil = performance.now() + DOOR_MS;
+      };
+      const onTouchStart = (event: TouchEvent) => {
+        startY = event.touches[0].clientY;
+        swallow = performance.now() < busyUntil;
+      };
+      const onTouchMove = (event: TouchEvent) => {
+        const closedAtTop = !gate.classList.contains("open") && window.scrollY < 10;
+        if (closedAtTop && event.touches[0].clientY < startY) {
+          swallow = true;
+          openDoor();
+        }
+        if ((swallow || performance.now() < busyUntil) && event.cancelable) event.preventDefault();
+      };
+      let left = false;
+      const onScrollDoor = () => {
+        if (gate.getBoundingClientRect().bottom <= 1) left = true;
+        if (window.scrollY < 10 && left) {
+          // 한 번 지나갔다가 맨 위로 돌아오면 문을 다시 닫는다
+          left = false;
+          gate.classList.remove("open");
+        } else if (window.scrollY > 40 && !left) {
+          openDoor(); // 스크롤바·키보드로 내려간 경우
+        }
+      };
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("scroll", onScrollDoor, { passive: true });
       root.dataset.flow = "";
-      openDoor();
+      onScrollDoor();
       document.documentElement.classList.add("story-snap");
       scenes.forEach((scene) => observer.observe(scene));
       return () => {
         observer.disconnect();
-        window.removeEventListener("scroll", openDoor);
-        gate?.classList.remove("open");
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("scroll", onScrollDoor);
+        gate.classList.remove("open");
         timers.forEach(cancelAnimationFrame);
         document.documentElement.classList.remove("story-snap");
         delete root.dataset.flow;
@@ -118,7 +156,8 @@ export function Story({ children }: { children: React.ReactNode }) {
         lockedUntil = Math.max(lockedUntil, now + 180);
         return;
       }
-      lockedUntil = now + 900;
+      // 대문을 지날 때는 문이 다 열리고(닫히고) 나서 다음 휠을 받는다
+      lockedUntil = now + (Math.min(next, Math.round(at)) === 0 ? DOOR_MS : 900);
       window.scrollTo({ top: window.scrollY + box.top + next * step, behavior: "smooth" });
     };
 
