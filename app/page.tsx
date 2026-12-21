@@ -38,6 +38,21 @@ export default function Home() {
       <Story>
         {/* 1. 대문 */}
         <section className="scene gate-scene">
+          <div className="gate-stage">
+          {/* 휴대폰: 문 뒤의 실내. PC에서는 다음 장면이 이 역할을 한다 */}
+          <div className="gate-inside">
+            <Image src="/images/home/indoor.webp" alt="" fill sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
+            <div className="rise absolute inset-x-0 bottom-0 space-y-5 px-5 pb-24 text-white/85">
+              <p className="text-3xl leading-snug font-bold text-white">어서 오세요,<br />자리는 넉넉합니다</p>
+              <p>매일 {business.openingTime} ~ {business.closingTime} · 실내와 야외 합쳐 최대 {business.capacity.maxGroupAtOnce}명</p>
+              <div className="flex flex-wrap gap-3">
+                <PhoneCTA />
+                <GhostLink href="/menu">메뉴·가격 보기</GhostLink>
+              </div>
+            </div>
+            <span className="absolute top-24 right-3 rounded bg-black/55 px-1.5 py-0.5 text-[10px] text-white/90">AI 연출 이미지</span>
+          </div>
           <div className="door door-l">
             <Image src="/images/home/exterior.webp" alt="석촌 매장 입구" fill priority sizes="100vw" className="object-cover" />
           </div>
@@ -45,7 +60,7 @@ export default function Home() {
             <Image src="/images/home/exterior.webp" alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
           <div className="gate-shade absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
-          <div className="gate-shade absolute inset-x-0 bottom-0 px-5 pb-24 text-center md:pb-14">
+          <div className="gate-shade gate-title absolute inset-x-0 bottom-0 px-5 pb-24 text-center md:pb-14">
             <div className="rise">
               <p className="text-xs tracking-[0.3em] text-white/70 uppercase">Since {business.foundedYearApprox}</p>
               <h1 className="mt-4 font-serif-kr text-4xl leading-[1.3] font-bold text-balance md:text-6xl">
@@ -56,10 +71,11 @@ export default function Home() {
               <p className="cue mt-8 text-sm text-white/70">아래로 내리시면 문이 열립니다 ↓</p>
             </div>
           </div>
+          </div>
         </section>
 
         {/* 2. 안으로 */}
-        <Scene media={<Photo src="/images/home/indoor.webp" alt="석촌 실내 좌석" drift />} title={<>어서 오세요,<br />자리는 넉넉합니다</>} ai>
+        <Scene phoneSkip media={<Photo src="/images/home/indoor.webp" alt="석촌 실내 좌석" drift />} title={<>어서 오세요,<br />자리는 넉넉합니다</>} ai>
           <p>매일 {business.openingTime} ~ {business.closingTime} · 실내와 야외 합쳐 최대 {business.capacity.maxGroupAtOnce}명</p>
           <div className="flex flex-wrap gap-3">
             <PhoneCTA />
@@ -352,9 +368,9 @@ function GhostLink({ href, children }: { href: string; children: React.ReactNode
 }
 
 /** 화면 하나에 메시지 하나: 꽉 찬 배경 + 큰 글씨. */
-function Scene({ media, title, ai, top, children }: { media: React.ReactNode; title: React.ReactNode; ai?: boolean; top?: boolean; children: React.ReactNode }) {
+function Scene({ media, title, ai, top, phoneSkip, children }: { media: React.ReactNode; title: React.ReactNode; ai?: boolean; top?: boolean; phoneSkip?: boolean; children: React.ReactNode }) {
   return (
-    <section className={top ? "scene !items-start md:!items-center" : "scene"}>
+    <section className={`scene${top ? " !items-start md:!items-center" : ""}${phoneSkip ? " phone-skip" : ""}`}>
       <div className="scene-media absolute inset-0">{media}</div>
       <div className={`absolute inset-0 ${top ? "bg-gradient-to-b" : "bg-gradient-to-t"} from-black/90 via-black/60 to-black/10 md:bg-gradient-to-r md:via-black/45 md:from-black/85 md:via-black/45 md:to-transparent`} />
       <div className={`relative z-10 mx-auto w-full max-w-5xl px-5 ${top ? "pt-24 md:pt-0" : "pb-24 md:pb-0"}`}>

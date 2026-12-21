@@ -54,11 +54,17 @@ export function Story({ children }: { children: React.ReactNode }) {
         },
         { threshold: [0, 0.35] },
       );
+      const gate = root.querySelector<HTMLElement>(".gate-scene");
+      const openDoor = () => gate?.classList.toggle("open", window.scrollY > 40);
+      window.addEventListener("scroll", openDoor, { passive: true });
       root.dataset.flow = "";
+      openDoor();
       document.documentElement.classList.add("story-snap");
       scenes.forEach((scene) => observer.observe(scene));
       return () => {
         observer.disconnect();
+        window.removeEventListener("scroll", openDoor);
+        gate?.classList.remove("open");
         timers.forEach(cancelAnimationFrame);
         document.documentElement.classList.remove("story-snap");
         delete root.dataset.flow;
