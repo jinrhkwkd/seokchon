@@ -31,6 +31,8 @@ export type Post = {
    * A landscape image (4:3) works best.
    */
   thumbnail?: string;
+  /** True when the thumbnail is AI-generated. Shows an "AI 연출 이미지" label. */
+  aiImage?: boolean;
   body: PostBlock[];
   /** Optional Q&A block. Also emitted as FAQPage JSON-LD. */
   faq?: PostFaq[];

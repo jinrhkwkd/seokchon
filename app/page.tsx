@@ -34,6 +34,7 @@ export default function Home() {
       readingMinutes: post.readingMinutes,
       targetQuery: post.targetQuery,
       thumbnail: post.thumbnail,
+      aiImage: post.aiImage,
     }));
   const featured = menus.filter((menu) => FEATURED_SLUGS.includes(menu.slug));
 

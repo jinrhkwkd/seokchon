@@ -11,6 +11,7 @@ export type BlogCardData = {
   readingMinutes: number;
   targetQuery: string;
   thumbnail?: string;
+  aiImage?: boolean;
 };
 
 export function BlogCard({ post }: { post: BlogCardData }) {
@@ -34,6 +35,11 @@ export function BlogCard({ post }: { post: BlogCardData }) {
             <span className="text-xs tracking-wide text-foreground-muted/70">
               {post.targetQuery}
             </span>
+          </span>
+        )}
+        {post.aiImage && (
+          <span className="absolute right-2 bottom-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white">
+            AI 연출 이미지
           </span>
         )}
       </div>

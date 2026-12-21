@@ -24,6 +24,7 @@ export default function BlogIndexPage() {
     readingMinutes: post.readingMinutes,
     targetQuery: post.targetQuery,
     thumbnail: post.thumbnail,
+    aiImage: post.aiImage,
   }));
 
   return (

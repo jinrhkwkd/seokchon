@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -105,6 +106,23 @@ export default async function BlogPostPage({
         <span aria-hidden>·</span>
         <span>{post.readingMinutes}분 읽기</span>
       </div>
+
+      {post.aiImage && post.thumbnail && (
+        <figure className="mt-8">
+          <Image
+            src={post.thumbnail}
+            alt={post.title}
+            width={1200}
+            height={675}
+            className="w-full rounded-lg"
+            sizes="(min-width: 768px) 736px, 100vw"
+            priority
+          />
+          <figcaption className="mt-2 text-xs text-foreground-muted">
+            AI 연출 이미지 · 실제 음식·매장 모습과 다를 수 있습니다.
+          </figcaption>
+        </figure>
+      )}
 
       <PostBody blocks={post.body} />
 
