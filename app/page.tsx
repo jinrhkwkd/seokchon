@@ -136,7 +136,7 @@ export default function Home() {
         </section>
 
         {/* 6. 단체 */}
-        <Scene ai media={<Photo src="/images/home/terrace.webp" alt="석촌 야외 좌석" drift />} title={<>&ldquo;단체인데<br />다 앉을 수 있나요?&rdquo;</>}>
+        <Scene ai media={<Photo src="/images/home/group.webp" alt="석촌 실내에서 식사하는 등산객 단체" drift />} title={<>&ldquo;단체인데<br />다 앉을 수 있나요?&rdquo;</>}>
           <p className="font-serif-kr text-6xl font-bold text-white"><span data-count={business.capacity.maxGroupAtOnce}>{business.capacity.maxGroupAtOnce}</span>명</p>
           <p>실내 {business.capacity.indoorSeats}석과 야외 {business.capacity.outdoorSeats}석을 갖췄습니다. {business.capacity.groupReservationLeadTime}에 전화 주세요.</p>
           <div className="flex flex-wrap gap-3">
