@@ -388,7 +388,7 @@ export default function Home() {
       {/* 모바일 하단 고정 버튼 */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-white/10 bg-[#14130f]/95 p-2 md:hidden">
         <a href={business.phoneHref} className="flex-1 rounded-md bg-accent py-3 text-center font-medium text-accent-foreground">전화 예약</a>
-        <a href={business.naverMapUrl} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-md border border-white/30 py-3 text-center font-medium text-white">길찾기</a>
+        <a href={business.naverPlaceUrl} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-md border border-white/30 py-3 text-center font-medium text-white">리뷰·사진 보기</a>
       </div>
       <div aria-hidden className="h-16 md:hidden" />
     </>
